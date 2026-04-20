@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "userProfile": {
+      "title": "User Profile",
+      "description": "User specific settings and progress",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "lastReadSurah": { "type": "number" },
+        "lastReadAyah": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid"]
+    },
+    "favoriteAyah": {
+      "title": "Favorite Ayah",
+      "description": "A verse favorited by the user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "surahNumber": { "type": "number" },
+        "ayahNumber": { "type": "number" },
+        "surahName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "surahNumber", "ayahNumber"]
+    },
+    "memorizedSurah": {
+      "title": "Memorized Surah",
+      "description": "A surah that the user has marked as memorized",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "surahNumber": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "surahNumber"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "userProfile",
+      "description": "User profile data"
+    },
+    "users/{userId}/favorites/{favId}": {
+      "schema": "favoriteAyah",
+      "description": "User's favorite verses"
+    },
+    "users/{userId}/memorization/{surahId}": {
+      "schema": "memorizedSurah",
+      "description": "User's memorization progress"
+    }
+  }
+}
